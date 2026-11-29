@@ -1,6 +1,14 @@
 {
-  "latest": "1.1.6d-bf-1",
+  "latest": "1.1.6d-bf-2",
   "versions": [
+    {
+      "version": "1.1.6d-bf-2",
+      "date": "29.11.2026",
+      "file": "versions/HWaW_Edition_v1.1.6d-bf-2.zip",
+      "sha256": "04d37b633b12439ae74b7762e58620ee13544124a2d3f47a8c37a3c3d563780c",
+      "bytes": 34972936,
+      "notes": []
+    },
     {
       "version": "1.1.6d-bf-1",
       "date": "29.11.2026",
