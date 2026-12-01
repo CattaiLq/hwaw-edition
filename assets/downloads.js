@@ -7,7 +7,8 @@
   const normal = dialog.querySelector('[data-normal]');
   const portable = dialog.querySelector('[data-portable]');
   const missing = dialog.querySelector('[data-missing]');
-  const alternative = dialog.querySelector('[data-alternative]');
+  const normalVersion = dialog.querySelector('[data-normal-version]');
+  const portableVersion = dialog.querySelector('[data-portable-version]');
   let previous;
   const versionName = version => version.replace(/-bf-([0-9]+(?:-[0-9]+)*)$/, (_, suffix) => ` (bf-${suffix.replaceAll('-', '.')})`);
   document.addEventListener('click', event => {
@@ -17,19 +18,15 @@
     if (!release) return;
     event.preventDefault();
     previous = link;
-    title.textContent = `Скачать ${versionName(release.version)}`;
+    const portableRelease = release.portable ? release : (release.latest ? releases.find(item => item.portable) : null);
+    title.textContent = release.latest ? 'Скачать мод' : `Скачать ${versionName(release.version)}`;
     normal.href = release.file;
-    portable.hidden = !release.portable;
-    missing.hidden = !!release.portable;
-    alternative.hidden = true;
-    if (release.portable) portable.href = release.portable.file;
-    else {
-      const available = releases.find(item => item.portable);
-      if (available) {
-        alternative.hidden = false;
-        alternative.href = available.portable.file;
-        alternative.textContent = `Скачать портативную ${versionName(available.version)}`;
-      }
+    normalVersion.textContent = versionName(release.version);
+    portable.hidden = !portableRelease;
+    missing.hidden = !!portableRelease;
+    if (portableRelease) {
+      portable.href = portableRelease.portable.file;
+      portableVersion.textContent = versionName(portableRelease.version);
     }
     dialog.showModal();
   });

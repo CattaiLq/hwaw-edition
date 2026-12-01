@@ -3,12 +3,12 @@
 .download-dialog h2 { margin: 0 34px 20px 0; font-size: 23px; font-weight: 500; }
 .download-close { position: absolute; top: 12px; right: 14px; padding: 4px 10px; border: 0; background: transparent; color: #ddd; font: 26px/1 Arial, sans-serif; cursor: pointer; }
 .download-options { display: grid; gap: 12px; }
-.download-options .download { width: 100%; min-height: 52px; font-size: 16px; border: 1px solid #555; cursor: pointer; }
+.download-options .download { width: 100%; min-height: 52px; font-size: 16px; border: 1px solid #555; cursor: pointer; flex-direction: column; gap: 2px; white-space: normal; padding: 12px 18px; }
 .download-options button:disabled { background: #222; color: #888; cursor: default; }
 .download-hint { margin: 16px 0 0; color: #aaa; font-size: 14px; }
-.download-alternative { margin-top: 12px; display: block; color: #eee; text-decoration: underline; font-size: 14px; }
 @media (max-width: 480px) { .download-dialog { padding: 22px 18px; } .download-dialog h2 { font-size: 20px; } }
 
 .download-dialog [hidden] { display: none !important; }
 
-.portable-direct { background: transparent; color: #eee; border: 1px solid #666; white-space: normal; text-align: center; padding: 12px 18px; }
+
+.download-version { font-size: 14px; font-weight: 400; opacity: .8; }
