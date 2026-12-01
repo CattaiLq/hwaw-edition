@@ -10,3 +10,5 @@
 @media (max-width: 480px) { .download-dialog { padding: 22px 18px; } .download-dialog h2 { font-size: 20px; } }
 
 .download-dialog [hidden] { display: none !important; }
+
+.portable-direct { background: transparent; color: #eee; border: 1px solid #666; white-space: normal; text-align: center; padding: 12px 18px; }
