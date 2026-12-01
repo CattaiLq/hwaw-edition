@@ -1,0 +1,43 @@
+(() => {
+  const dialog = document.getElementById('download-dialog');
+  const source = document.getElementById('download-options');
+  if (!dialog || !source || typeof dialog.showModal !== 'function') return;
+  const releases = JSON.parse(source.textContent);
+  const title = dialog.querySelector('h2');
+  const normal = dialog.querySelector('[data-normal]');
+  const portable = dialog.querySelector('[data-portable]');
+  const missing = dialog.querySelector('[data-missing]');
+  const alternative = dialog.querySelector('[data-alternative]');
+  let previous;
+  const versionName = version => version.replace(/-bf-([0-9]+(?:-[0-9]+)*)$/, (_, suffix) => ` (bf-${suffix.replaceAll('-', '.')})`);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-release]');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const release = releases.find(item => item.version === link.dataset.release);
+    if (!release) return;
+    event.preventDefault();
+    previous = link;
+    title.textContent = `Скачать ${versionName(release.version)}`;
+    normal.href = release.file;
+    portable.hidden = !release.portable;
+    missing.hidden = !!release.portable;
+    alternative.hidden = true;
+    if (release.portable) portable.href = release.portable.file;
+    else {
+      const available = releases.find(item => item.portable);
+      if (available) {
+        alternative.hidden = false;
+        alternative.href = available.portable.file;
+        alternative.textContent = `Скачать портативную ${versionName(available.version)}`;
+      }
+    }
+    dialog.showModal();
+  });
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => { if (previous) previous.focus(); });
+})();
