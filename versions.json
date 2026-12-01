@@ -7,7 +7,13 @@
       "file": "versions/HWaW_Edition_v1.1.6d-bf-2-1.zip",
       "sha256": "1d95c2b39417c9864aa7235965f677496215783e05e172a5ca147521aafc753e",
       "bytes": 34973245,
-      "notes": []
+      "notes": [],
+      "portable": {
+        "file": "versions/HWaW_Edition_v1.1.6d-bf-2-1_Portable.exe",
+        "sha256": "817dca1bd036d5b25165c3da83e3c2cfee10f06df5a7e8fa5637f93ffdba8471",
+        "bytes": 36997120,
+        "source_sha256": "1d95c2b39417c9864aa7235965f677496215783e05e172a5ca147521aafc753e"
+      }
     },
     {
       "version": "1.1.6d-bf-2",
