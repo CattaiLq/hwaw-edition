@@ -10,7 +10,15 @@
   const normalVersion = dialog.querySelector('[data-normal-version]');
   const portableVersion = dialog.querySelector('[data-portable-version]');
   let previous;
+  let currentRelease;
   const versionName = version => version.replace(/-bf-([0-9]+(?:-[0-9]+)*)$/, (_, suffix) => ` (bf-${suffix.replaceAll('-', '.')})`);
+  const updateTitle = () => {
+    if (!currentRelease) return;
+    const language = window.HWaWLanguage;
+    title.textContent = language ? language.text(currentRelease.latest ? 'downloadMod' : 'downloadVersion', { version: versionName(currentRelease.version) })
+      : (currentRelease.latest ? 'Скачать мод' : `Скачать ${versionName(currentRelease.version)}`);
+  };
+  document.addEventListener('hwaw-language-change', updateTitle);
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-release]');
     if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -19,7 +27,8 @@
     event.preventDefault();
     previous = link;
     const portableRelease = release.portable ? release : (release.latest ? releases.find(item => item.portable) : null);
-    title.textContent = release.latest ? 'Скачать мод' : `Скачать ${versionName(release.version)}`;
+    currentRelease = release;
+    updateTitle();
     normal.href = release.file;
     normalVersion.textContent = versionName(release.version);
     portable.hidden = !portableRelease;

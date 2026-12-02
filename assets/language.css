@@ -1,0 +1,6 @@
+.language-switch { display: inline-flex; align-items: center; gap: 2px; margin: 0 0 8px auto; align-self: flex-start; }
+.language-switch button { min-width: 44px; min-height: 44px; padding: 8px; border: 1px solid transparent; background: transparent; color: var(--muted, #858582); font: 13px/1.5 Consolas, monospace; cursor: pointer; }
+.language-switch button[aria-pressed="true"] { color: var(--fg, #f4f4f0); border-color: var(--line, #292929); }
+.language-switch button:hover { color: white; background: #ffffff08; }
+.language-switch button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+@media (max-width: 600px) { .language-switch { margin-left: 0; justify-content: center; width: 100%; } .page-nav a { padding-inline: 10px; } }
