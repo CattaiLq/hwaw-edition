@@ -1,6 +1,20 @@
 {
-  "latest": "1.1.7d",
+  "latest": "1.1.7d-bf-1",
   "versions": [
+    {
+      "version": "1.1.7d-bf-1",
+      "date": "02.12.2026",
+      "file": "versions/HWaW_Edition_v1.1.7d-bf-1.zip",
+      "sha256": "45908fc5b9a7a8d04450b58e31da1847c9d48160f1f0e4eac59b9f6b4b36d148",
+      "bytes": 34996928,
+      "notes": [],
+      "portable": {
+        "file": "versions/HWaW_Edition_v1.1.7d-bf-1_Portable.exe",
+        "sha256": "cf601f1b5fdd73f43c7c6e2669476ab0cf2fba881e8c48e465dd09db5acd040f",
+        "bytes": 37021696,
+        "source_sha256": "45908fc5b9a7a8d04450b58e31da1847c9d48160f1f0e4eac59b9f6b4b36d148"
+      }
+    },
     {
       "version": "1.1.7d",
       "date": "02.12.2026",
